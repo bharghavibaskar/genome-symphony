@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d17" />
+  <meta name="description" content="Explore DNA through original music and interactive scientific visualization." />
+  <title>Genome Symphony — The Music Within Us</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="#" aria-label="Genome Symphony home"><span class="brand-icon">✳</span> genome<span class="accent">.symphony</span></a><span class="eyebrow">BIOLOGY × MUSIC × CODE</span></header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">AN EXPLORATION OF LIFE THROUGH SOUND</p>
+        <h1>The music<br /><em>within us.</em></h1>
+        <p class="subtitle">Every sequence tells a story. Transform DNA into a unique melodic composition, explore its biology, and hear the changes mutations make.</p>
+        <div class="helix" aria-hidden="true" id="helix"></div>
+      </section>
+      <section class="workspace" aria-labelledby="studio-title">
+        <div class="section-heading"><div><p class="eyebrow">01 / THE EXPERIMENT</p><h2 id="studio-title">Sequence studio</h2></div><span class="pill">LIVE GENERATION</span></div>
+        <label for="sequence">DNA sequence or FASTA</label>
+        <textarea id="sequence" spellcheck="false" rows="4" placeholder="Paste A, T, G and C, or a FASTA record...">ATGGCTTTCGAGCCATAG</textarea>
+        <div class="input-actions"><button id="sample" class="quiet" type="button">Load sample</button><button id="analyze" class="primary" type="button">Analyze sequence →</button></div>
+        <p class="message" id="message" aria-live="polite"></p>
+        <div class="metrics" aria-live="polite">
+          <div><span>SEQUENCE LENGTH</span><strong id="length">18 <small>bp</small></strong></div>
+          <div><span>GC CONTENT</span><strong id="gc">50.0<small>%</small></strong></div>
+          <div><span>CODONS</span><strong id="codons">6</strong></div>
+        </div>
+        <div class="viz">
+          <div class="viz-header"><span class="eyebrow">NUCLEOTIDE COMPOSITION</span><span id="counts-label">A · T · G · C</span></div>
+          <div id="bars" class="bars" role="img" aria-label="Nucleotide proportions"></div>
+          <div class="viz-header"><span class="eyebrow">MELODIC SEQUENCE</span><span id="note-count">6 notes</span></div>
+          <div id="notes" class="notes" aria-label="Generated note sequence"></div>
+          <div class="player">
+            <button id="play" class="play" type="button" aria-label="Play melody">▶</button>
+            <div><strong id="player-title">Your genome, in sound</strong><p id="player-subtitle">Original codon-based melody · 110 BPM</p></div>
+            <span id="play-status" aria-live="polite">READY</span>
+          </div>
+        </div>
+      </section>
+      <section class="explain"><p class="eyebrow">02 / THE METHOD</p><h2>From code to composition.</h2><p>This experimental sonification maps each complete codon (three DNA bases) to a pitch derived from the codon's index. The sequence becomes a melody. These notes are an artistic encoding of biological data—not natural sounds produced by DNA or a diagnostic technique.</p></section>
+    </main>
+    <footer>GENOME SYMPHONY <span>BUILT AT THE INTERSECTION OF SCIENCE AND ART</span></footer>
+  </div>
+  <script src="./src/sequence.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
